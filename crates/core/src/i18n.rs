@@ -12,7 +12,7 @@ pub enum Lang {
     Zh,
 }
 
-const CURRENT: AtomicU8 = AtomicU8::new(0); // 0 En, 1 Pl, 2 Zh
+static CURRENT: AtomicU8 = AtomicU8::new(0); // 0 En, 1 Pl, 2 Zh
 
 pub fn set_lang(l: Lang) {
     CURRENT.store(l as u8, Ordering::Relaxed);
